@@ -3,4 +3,13 @@ databaseChangeLog:
       file: db/changelog/changes/01-create-books-table.yml
   - include:
       file: db/changelog/changes/02-create-users-table.yml
-
+  - include:
+      file: db/changelog/changes/03-create-roles-table.yml
+  - include:
+      file: db/changelog/changes/04-create-users_roles-table.yml
+  - include:
+      file: db/changelog/changes/05-create-is_delete-in-user.yml
+  - include:
+      file: db/changelog/changes/06-insert-default-roles.yml
+  - include:
+      file: db/changelog/changes/07-insert-users.yml

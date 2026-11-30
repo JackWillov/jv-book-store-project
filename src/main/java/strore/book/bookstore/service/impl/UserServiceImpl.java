@@ -1,12 +1,18 @@
 package strore.book.bookstore.service.impl;
 
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import strore.book.bookstore.dto.UserRegistrationRequestDto;
 import strore.book.bookstore.dto.UserResponseDto;
+import strore.book.bookstore.exception.EntityNotFoundException;
 import strore.book.bookstore.exception.RegistrationException;
 import strore.book.bookstore.mapper.UserMapper;
+import strore.book.bookstore.model.Role;
+import strore.book.bookstore.model.Role.RoleName;
 import strore.book.bookstore.model.User;
+import strore.book.bookstore.repository.RoleRepository;
 import strore.book.bookstore.repository.UserRepository;
 import strore.book.bookstore.service.UserService;
 
@@ -15,6 +21,8 @@ import strore.book.bookstore.service.UserService;
 public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RoleRepository roleRepository;
 
     @Override
     public UserResponseDto register(UserRegistrationRequestDto requestDto)
@@ -24,6 +32,11 @@ public class UserServiceImpl implements UserService {
                     "User with email: " + requestDto.getEmail() + " already exists");
         }
         User user = userMapper.toUser(requestDto);
+        user.setPassword(passwordEncoder.encode(requestDto.getPassword()));
+        Role userRole = roleRepository.findByName(RoleName.USER)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Role USER not found in Database"));
+        user.setRoles(Set.of(userRole));
         return userMapper.toUserResponseDto(userRepository.save(user));
     }
 }
