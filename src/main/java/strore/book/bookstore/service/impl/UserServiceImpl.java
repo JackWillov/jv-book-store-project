@@ -1,5 +1,6 @@
 package strore.book.bookstore.service.impl;
 
+import jakarta.transaction.Transactional;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,6 +18,7 @@ import strore.book.bookstore.repository.UserRepository;
 import strore.book.bookstore.service.UserService;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
@@ -35,7 +37,7 @@ public class UserServiceImpl implements UserService {
         user.setPassword(passwordEncoder.encode(requestDto.getPassword()));
         Role userRole = roleRepository.findByName(RoleName.USER)
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "Role USER not found in Database"));
+                        "Role" + RoleName.USER + " not found in Database"));
         user.setRoles(Set.of(userRole));
         return userMapper.toUserResponseDto(userRepository.save(user));
     }
