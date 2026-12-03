@@ -1,0 +1,90 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-users
+      author: JackWillov
+      changes:
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: admin@example.com
+              - column:
+                  name: password
+                  value: "$2a$10$l9WZEFt1JVEMeRLi08X4s.05Zwpj8w70Ko0ReKuYqjXyOUagIQkM2" #admin
+              - column:
+                  name: first_name
+                  value: Admin
+              - column:
+                  name: last_name
+                  value: Administrator
+              - column:
+                  name: shipping_address
+                  value: Warsaw, Poland
+              - column:
+                  name: is_deleted
+                  valueBoolean: false
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: john@example.com
+              - column:
+                  name: password
+                  value: "$2a$10$7p5M6T74/RvQDwI1sV7pc.0tr4VkURAXFfWyeCpAGAoOHcMfSOlxO" #1234
+              - column:
+                  name: first_name
+                  value: John
+              - column:
+                  name: last_name
+                  value: Smith
+              - column:
+                  name: shipping_address
+                  value: Krakow, Poland
+              - column:
+                  name: is_deleted
+                  valueBoolean: false
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: jane@example.com
+              - column:
+                  name: password
+                  value: "$2a$10$7p5M6T74/RvQDwI1sV7pc.0tr4VkURAXFfWyeCpAGAoOHcMfSOlxO"  #1234
+              - column:
+                  name: first_name
+                  value: Jane
+              - column:
+                  name: last_name
+                  value: Brown
+              - column:
+                  name: shipping_address
+                  value: Gdansk, Poland
+              - column:
+                  name: is_deleted
+                  valueBoolean: false
+
+        - sql:
+            sql: |
+              INSERT INTO users_roles (user_id, role_id)
+              SELECT u.id, r.id
+              FROM users u
+              JOIN roles r ON r.name = 'ADMIN'
+              WHERE u.email = 'admin@example.com';
+
+        - sql:
+            sql: |
+              INSERT INTO users_roles (user_id, role_id)
+              SELECT u.id, r.id
+              FROM users u
+              JOIN roles r ON r.name = 'USER'
+              WHERE u.email IN (
+                'john@example.com',
+                'jane@example.com'
+              );
