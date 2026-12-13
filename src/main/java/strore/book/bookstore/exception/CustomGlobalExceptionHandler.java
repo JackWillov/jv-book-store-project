@@ -47,6 +47,11 @@ public class CustomGlobalExceptionHandler extends ResponseEntityExceptionHandler
         return new ResponseEntity<>("Registration exception occured", HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(LoginException.class)
+    public ResponseEntity<String> handleLoginException(LoginException ex) {
+        return new ResponseEntity<>("Login exception occured", HttpStatus.UNAUTHORIZED);
+    }
+
     private String getErrorMessage(ObjectError e) {
         if (e instanceof FieldError fieldError) {
             String field = fieldError.getField();
