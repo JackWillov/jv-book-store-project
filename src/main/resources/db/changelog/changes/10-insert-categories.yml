@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-categories
+      author: JackWillov
+      changes:
+
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: science
+              - column:
+                  name: description
+                  value: about science
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: adventure
+              - column:
+                  name: description
+                  value: about adventure

@@ -1,6 +1,7 @@
 package strore.book.bookstore.dto;
 
 import java.math.BigDecimal;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,5 +15,6 @@ public class BookDto {
     private BigDecimal price;
     private String description;
     private String coverImage;
+    private Set<CategoryDto> categories;
 
 }
