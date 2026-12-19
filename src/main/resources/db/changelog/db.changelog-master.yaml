@@ -13,3 +13,9 @@ databaseChangeLog:
       file: db/changelog/changes/06-insert-default-roles.yml
   - include:
       file: db/changelog/changes/07-insert-users.yml
+  - include:
+      file: db/changelog/changes/08-create-categories-table.yml
+  - include:
+      file: db/changelog/changes/09-create-books_categories-table.yml
+  - include:
+      file: db/changelog/changes/10-insert-categories.yml

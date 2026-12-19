@@ -3,6 +3,7 @@ package strore.book.bookstore.service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import strore.book.bookstore.dto.BookDto;
+import strore.book.bookstore.dto.BookDtoWithoutCategoryIds;
 import strore.book.bookstore.dto.CreateBookRequestDto;
 
 public interface BookService {
@@ -15,4 +16,6 @@ public interface BookService {
     void deleteById(Long id);
 
     BookDto update(Long id, CreateBookRequestDto createBookRequestDto);
+
+    Page<BookDtoWithoutCategoryIds> getBooksByCategoryid(Long id, Pageable pageable);
 }
