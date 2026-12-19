@@ -40,10 +40,10 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public BookDtoWithoutCategoryIds findById(Long id) {
+    public BookDto findById(Long id) {
         Book book = bookRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("Book not found with id: " + id));
-        return bookMapper.toDtoWithoutCategories(book);
+        return bookMapper.toBookDto(book);
     }
 
     @Override
@@ -62,8 +62,8 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public Page<BookDto> getBooksByCategoryid(Long id, Pageable pageable) {
+    public Page<BookDtoWithoutCategoryIds> getBooksByCategoryid(Long id, Pageable pageable) {
         return bookRepository.findAllByCategoriesId(id, pageable)
-                .map(bookMapper::toBookDto);
+                .map(bookMapper::toDtoWithoutCategories);
     }
 }

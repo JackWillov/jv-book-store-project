@@ -16,14 +16,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import strore.book.bookstore.dto.BookDto;
+import strore.book.bookstore.dto.BookDtoWithoutCategoryIds;
 import strore.book.bookstore.dto.CategoryDto;
 import strore.book.bookstore.dto.CreateCategoryRequestDto;
 import strore.book.bookstore.service.BookService;
 import strore.book.bookstore.service.CategoryService;
 
 @RestController
-@RequestMapping("/category")
+@RequestMapping("/categories")
 @RequiredArgsConstructor
 @Tag(name = "Category management", description = "Endpoints for managing categories")
 public class CategoryController {
@@ -72,7 +72,8 @@ public class CategoryController {
     @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     @GetMapping("/{id}/books")
     @Operation(summary = "Get books by category", description = "Get all books by category id")
-    public Page<BookDto> getBooksByCategoryId(@PathVariable Long id, Pageable pageable) {
+    public Page<BookDtoWithoutCategoryIds> getBooksByCategoryId(
+            @PathVariable Long id, Pageable pageable) {
         return bookService.getBooksByCategoryid(id, pageable);
     }
 }

@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import strore.book.bookstore.dto.BookDto;
-import strore.book.bookstore.dto.BookDtoWithoutCategoryIds;
 import strore.book.bookstore.dto.CreateBookRequestDto;
 import strore.book.bookstore.service.BookService;
 
@@ -39,7 +38,7 @@ public class BookController {
     @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     @GetMapping("/{id}")
     @Operation(summary = "Get book", description = "Get book by id")
-    public BookDtoWithoutCategoryIds getBookById(@PathVariable Long id) {
+    public BookDto getBookById(@PathVariable Long id) {
         return bookService.findById(id);
     }
 

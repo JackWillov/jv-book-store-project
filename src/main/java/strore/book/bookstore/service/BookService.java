@@ -11,11 +11,11 @@ public interface BookService {
 
     Page<BookDto> findAll(Pageable pageable);
 
-    BookDtoWithoutCategoryIds findById(Long id);
+    BookDto findById(Long id);
 
     void deleteById(Long id);
 
     BookDto update(Long id, CreateBookRequestDto createBookRequestDto);
 
-    Page<BookDto> getBooksByCategoryid(Long id, Pageable pageable);
+    Page<BookDtoWithoutCategoryIds> getBooksByCategoryid(Long id, Pageable pageable);
 }
