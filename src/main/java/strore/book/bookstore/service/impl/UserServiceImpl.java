@@ -12,8 +12,10 @@ import strore.book.bookstore.exception.RegistrationException;
 import strore.book.bookstore.mapper.UserMapper;
 import strore.book.bookstore.model.Role;
 import strore.book.bookstore.model.Role.RoleName;
+import strore.book.bookstore.model.ShoppingCart;
 import strore.book.bookstore.model.User;
 import strore.book.bookstore.repository.RoleRepository;
+import strore.book.bookstore.repository.ShoppingCartRepository;
 import strore.book.bookstore.repository.UserRepository;
 import strore.book.bookstore.service.UserService;
 
@@ -25,8 +27,10 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
+    private final ShoppingCartRepository shoppingCartRepository;
 
     @Override
+    @Transactional
     public UserResponseDto register(UserRegistrationRequestDto requestDto)
             throws RegistrationException {
         if (userRepository.existsByEmail(requestDto.getEmail())) {
@@ -39,6 +43,10 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Role" + RoleName.USER + " not found in Database"));
         user.setRoles(Set.of(userRole));
-        return userMapper.toUserResponseDto(userRepository.save(user));
+        userRepository.save(user);
+        ShoppingCart cart = new ShoppingCart();
+        cart.setUser(user);
+        shoppingCartRepository.save(cart);
+        return userMapper.toUserResponseDto(user);
     }
 }
