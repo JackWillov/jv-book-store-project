@@ -1,4 +1,4 @@
-package strore.book.bookstore.dto;
+package strore.book.bookstore.dto.cart;
 
 import java.util.Set;
 import lombok.Getter;

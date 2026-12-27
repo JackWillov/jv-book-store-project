@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import strore.book.bookstore.dto.BookDto;
-import strore.book.bookstore.dto.CreateBookRequestDto;
+import strore.book.bookstore.dto.book.BookDto;
+import strore.book.bookstore.dto.book.CreateBookRequestDto;
 import strore.book.bookstore.service.BookService;
 
 @RestController

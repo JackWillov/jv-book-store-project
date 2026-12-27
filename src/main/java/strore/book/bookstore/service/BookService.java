@@ -2,9 +2,9 @@ package strore.book.bookstore.service;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import strore.book.bookstore.dto.BookDto;
-import strore.book.bookstore.dto.BookDtoWithoutCategoryIds;
-import strore.book.bookstore.dto.CreateBookRequestDto;
+import strore.book.bookstore.dto.book.BookDto;
+import strore.book.bookstore.dto.book.BookDtoWithoutCategoryIds;
+import strore.book.bookstore.dto.book.CreateBookRequestDto;
 
 public interface BookService {
     BookDto save(CreateBookRequestDto requestDto);

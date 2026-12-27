@@ -1,4 +1,4 @@
-package strore.book.bookstore.dto;
+package strore.book.bookstore.dto.user;
 
 import lombok.Getter;
 import lombok.Setter;

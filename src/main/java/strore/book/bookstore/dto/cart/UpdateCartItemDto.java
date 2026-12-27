@@ -1,4 +1,4 @@
-package strore.book.bookstore.dto;
+package strore.book.bookstore.dto.cart;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -7,10 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class CreateCartItemRequestDto {
-    @NotNull
-    @Positive
-    private Long bookId;
+public class UpdateCartItemDto {
     @NotNull
     @Positive
     private int quantity;

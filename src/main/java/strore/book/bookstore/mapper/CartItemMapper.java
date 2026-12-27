@@ -4,9 +4,9 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import strore.book.bookstore.config.MapperConfig;
-import strore.book.bookstore.dto.CartItemDto;
-import strore.book.bookstore.dto.CreateCartItemRequestDto;
-import strore.book.bookstore.dto.UpdateCartItemDto;
+import strore.book.bookstore.dto.cart.CartItemDto;
+import strore.book.bookstore.dto.cart.CreateCartItemRequestDto;
+import strore.book.bookstore.dto.cart.UpdateCartItemDto;
 import strore.book.bookstore.model.CartItem;
 
 @Mapper(config = MapperConfig.class,

@@ -16,9 +16,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import strore.book.bookstore.dto.BookDtoWithoutCategoryIds;
-import strore.book.bookstore.dto.CategoryDto;
-import strore.book.bookstore.dto.CreateCategoryRequestDto;
+import strore.book.bookstore.dto.book.BookDtoWithoutCategoryIds;
+import strore.book.bookstore.dto.category.CategoryDto;
+import strore.book.bookstore.dto.category.CreateCategoryRequestDto;
 import strore.book.bookstore.service.BookService;
 import strore.book.bookstore.service.CategoryService;
 

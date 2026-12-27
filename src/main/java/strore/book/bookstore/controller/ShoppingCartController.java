@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import strore.book.bookstore.dto.CartItemDto;
-import strore.book.bookstore.dto.CreateCartItemRequestDto;
-import strore.book.bookstore.dto.ShoppingCartDto;
-import strore.book.bookstore.dto.UpdateCartItemDto;
+import strore.book.bookstore.dto.cart.CartItemDto;
+import strore.book.bookstore.dto.cart.CreateCartItemRequestDto;
+import strore.book.bookstore.dto.cart.ShoppingCartDto;
+import strore.book.bookstore.dto.cart.UpdateCartItemDto;
 import strore.book.bookstore.model.User;
 import strore.book.bookstore.service.ShoppingCartService;
 

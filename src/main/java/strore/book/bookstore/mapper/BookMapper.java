@@ -4,9 +4,9 @@ import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 import strore.book.bookstore.config.MapperConfig;
-import strore.book.bookstore.dto.BookDto;
-import strore.book.bookstore.dto.BookDtoWithoutCategoryIds;
-import strore.book.bookstore.dto.CreateBookRequestDto;
+import strore.book.bookstore.dto.book.BookDto;
+import strore.book.bookstore.dto.book.BookDtoWithoutCategoryIds;
+import strore.book.bookstore.dto.book.CreateBookRequestDto;
 import strore.book.bookstore.model.Book;
 
 @Mapper(config = MapperConfig.class,

@@ -1,9 +1,9 @@
 package strore.book.bookstore.service;
 
-import strore.book.bookstore.dto.CartItemDto;
-import strore.book.bookstore.dto.CreateCartItemRequestDto;
-import strore.book.bookstore.dto.ShoppingCartDto;
-import strore.book.bookstore.dto.UpdateCartItemDto;
+import strore.book.bookstore.dto.cart.CartItemDto;
+import strore.book.bookstore.dto.cart.CreateCartItemRequestDto;
+import strore.book.bookstore.dto.cart.ShoppingCartDto;
+import strore.book.bookstore.dto.cart.UpdateCartItemDto;
 
 public interface ShoppingCartService {
 

@@ -3,7 +3,7 @@ package strore.book.bookstore.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import strore.book.bookstore.config.MapperConfig;
-import strore.book.bookstore.dto.ShoppingCartDto;
+import strore.book.bookstore.dto.cart.ShoppingCartDto;
 import strore.book.bookstore.model.ShoppingCart;
 
 @Mapper(config = MapperConfig.class,
