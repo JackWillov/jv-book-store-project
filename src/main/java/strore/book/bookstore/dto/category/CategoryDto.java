@@ -1,4 +1,4 @@
-package strore.book.bookstore.dto;
+package strore.book.bookstore.dto.category;
 
 import lombok.Getter;
 import lombok.Setter;

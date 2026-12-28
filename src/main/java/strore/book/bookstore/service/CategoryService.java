@@ -2,8 +2,8 @@ package strore.book.bookstore.service;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import strore.book.bookstore.dto.CategoryDto;
-import strore.book.bookstore.dto.CreateCategoryRequestDto;
+import strore.book.bookstore.dto.category.CategoryDto;
+import strore.book.bookstore.dto.category.CreateCategoryRequestDto;
 
 public interface CategoryService {
     Page<CategoryDto> findAll(Pageable pageable);

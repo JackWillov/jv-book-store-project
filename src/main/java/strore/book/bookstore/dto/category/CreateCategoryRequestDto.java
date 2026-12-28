@@ -1,4 +1,4 @@
-package strore.book.bookstore.dto;
+package strore.book.bookstore.dto.category;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;

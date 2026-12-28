@@ -5,8 +5,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
-import strore.book.bookstore.dto.UserLoginRequestDto;
-import strore.book.bookstore.dto.UserLoginResponseDto;
+import strore.book.bookstore.dto.user.UserLoginRequestDto;
+import strore.book.bookstore.dto.user.UserLoginResponseDto;
 import strore.book.bookstore.exception.LoginException;
 import strore.book.bookstore.security.JwtUtil;
 

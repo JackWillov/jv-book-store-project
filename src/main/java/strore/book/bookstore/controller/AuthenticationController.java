@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import strore.book.bookstore.dto.UserLoginRequestDto;
-import strore.book.bookstore.dto.UserLoginResponseDto;
-import strore.book.bookstore.dto.UserRegistrationRequestDto;
-import strore.book.bookstore.dto.UserResponseDto;
+import strore.book.bookstore.dto.user.UserLoginRequestDto;
+import strore.book.bookstore.dto.user.UserLoginResponseDto;
+import strore.book.bookstore.dto.user.UserRegistrationRequestDto;
+import strore.book.bookstore.dto.user.UserResponseDto;
 import strore.book.bookstore.service.UserService;
 import strore.book.bookstore.service.impl.AuthenticationService;
 
