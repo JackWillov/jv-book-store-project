@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import strore.book.bookstore.dto.cart.CartItemDto;
 import strore.book.bookstore.dto.cart.CreateCartItemRequestDto;
 import strore.book.bookstore.dto.cart.ShoppingCartDto;
 import strore.book.bookstore.dto.cart.UpdateCartItemDto;
@@ -41,7 +40,7 @@ public class ShoppingCartController {
     @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     @Operation(summary = "Create cart item", description = "Create card item in shopping cart")
     @ResponseStatus(HttpStatus.CREATED)
-    public CartItemDto createCartItem(@RequestBody @Valid CreateCartItemRequestDto cartItemDto,
+    public ShoppingCartDto createCartItem(@RequestBody @Valid CreateCartItemRequestDto cartItemDto,
             Authentication authentication) {
         return shoppingCartService.createCartItem(cartItemDto, getUserId(authentication));
     }
@@ -50,9 +49,10 @@ public class ShoppingCartController {
     @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     @Operation(summary = "Update cart item quantity",
             description = "Update quantity of a book in the shopping cart")
-    public CartItemDto updateCartItemQuantity(@PathVariable Long id,
-            @RequestBody @Valid UpdateCartItemDto cartItemDto) {
-        return shoppingCartService.updateCartItem(id, cartItemDto);
+    public ShoppingCartDto updateCartItemQuantity(@PathVariable Long id,
+            @RequestBody @Valid UpdateCartItemDto cartItemDto,
+            Authentication authentication) {
+        return shoppingCartService.updateCartItem(id, cartItemDto, getUserId(authentication));
     }
 
     @DeleteMapping("/{id}")
@@ -60,8 +60,8 @@ public class ShoppingCartController {
     @Operation(summary = "Delete cart item",
             description = "Delete cart item from shopping cart")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteCartItem(@PathVariable Long id) {
-        shoppingCartService.deleteCartItemById(id);
+    public void deleteCartItem(@PathVariable Long id, Authentication authentication) {
+        shoppingCartService.deleteCartItemById(id, getUserId(authentication));
     }
 
     private Long getUserId(Authentication authentication) {

@@ -12,11 +12,10 @@ import strore.book.bookstore.exception.RegistrationException;
 import strore.book.bookstore.mapper.UserMapper;
 import strore.book.bookstore.model.Role;
 import strore.book.bookstore.model.Role.RoleName;
-import strore.book.bookstore.model.ShoppingCart;
 import strore.book.bookstore.model.User;
 import strore.book.bookstore.repository.RoleRepository;
-import strore.book.bookstore.repository.ShoppingCartRepository;
 import strore.book.bookstore.repository.UserRepository;
+import strore.book.bookstore.service.ShoppingCartService;
 import strore.book.bookstore.service.UserService;
 
 @Service
@@ -27,7 +26,7 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
-    private final ShoppingCartRepository shoppingCartRepository;
+    private final ShoppingCartService shoppingCartService;
 
     @Override
     @Transactional
@@ -44,9 +43,7 @@ public class UserServiceImpl implements UserService {
                         "Role" + RoleName.USER + " not found in Database"));
         user.setRoles(Set.of(userRole));
         userRepository.save(user);
-        ShoppingCart cart = new ShoppingCart();
-        cart.setUser(user);
-        shoppingCartRepository.save(cart);
+        shoppingCartService.createShoppingCart(user);
         return userMapper.toUserResponseDto(user);
     }
 }
